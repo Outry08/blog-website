@@ -4,7 +4,7 @@ interface FlexProps {
 	$dir: "row" | "column";
 	$center?: boolean;
 	$gap?: number;
-	$align?: "left" | "right";
+	$align?: "left" | "right" | "stretch";
 	$between?: boolean;
 };
 

@@ -55,7 +55,7 @@ BEGIN
 END;
 
 CREATE TRIGGER ua_trigger_ArticleContents
-AFTER UPDATE On ArticleContents
+AFTER UPDATE ON ArticleContents
 BEGIN
 	UPDATE ArticleContents
 	SET updatedAt = CURRENT_TIMESTAMP
@@ -64,7 +64,7 @@ BEGIN
 END;
 
 CREATE TRIGGER ua_trigger_Topics
-AFTER UPDATE On Topics
+AFTER UPDATE ON Topics
 BEGIN
 	UPDATE Topics
 	SET updatedAt = CURRENT_TIMESTAMP
@@ -72,7 +72,7 @@ BEGIN
 END;
 
 CREATE TRIGGER ua_trigger_ArticleTypes
-AFTER UPDATE On ArticleTypes
+AFTER UPDATE ON ArticleTypes
 BEGIN
 	UPDATE ArticleTypes
 	SET updatedAt = CURRENT_TIMESTAMP
