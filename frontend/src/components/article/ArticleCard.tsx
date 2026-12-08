@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { ArticleCardInfo } from "../../types/article";
 import { ArticleTag } from "../utils/Tag";
 import { fetchArticle } from "../../services/article.service";
+import { createSearchParams, useNavigate } from "react-router";
 
 const CardContainer = styled.div`
 	max-width: 100%;
@@ -39,11 +40,16 @@ const ArticleCard: React.FC<ArticleCardProps> = ({
 	articleInfo,
 	style,
 }) => {
+	const navigate = useNavigate();
+	
 	return (
 		<CardContainer style={{ ...style }} className="shadowBorder shadowButton"
-			onClick={async () => {
-				await fetchArticle(articleInfo.articleID);
-			}}
+			onClick={async () => navigate({
+				pathname: "read",
+				search: `${createSearchParams({
+					article: `${articleInfo.articleID}`
+				})}`
+			})}
 		>
 			<Flex $dir="column" $align="left" $between style={{ height: "100%" }}>
 				<ThumbnailContainer>

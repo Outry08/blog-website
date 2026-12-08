@@ -1,11 +1,12 @@
 import App from "./App";
+import { createBrowserRouter } from "react-router";
 import HomePage from "./pages/Home";
 import ArticlesPage from "./pages/Articles";
 import TopicsPage from "./pages/Topics";
 import CreatePage from "./pages/Create";
 import AboutPage from "./pages/About";
 import ProfilePage from "./pages/Profile";
-import { createBrowserRouter } from "react-router";
+import ReadPage from "./pages/Read";
 
 const router = createBrowserRouter([
 	{
@@ -35,6 +36,10 @@ const router = createBrowserRouter([
 			{
 				path: "/profile",
 				Component: ProfilePage,
+			},
+			{
+				path: "/read",
+				Component: ReadPage,
 			},
 		],
 	},
