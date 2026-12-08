@@ -2,7 +2,6 @@ import Flex from "../utils/Flex";
 import styled from "styled-components";
 import { ArticleCardInfo } from "../../types/article";
 import { ArticleTag } from "../utils/Tag";
-import { fetchArticle } from "../../services/article.service";
 import { createSearchParams, useNavigate } from "react-router";
 
 const CardContainer = styled.div`
@@ -41,14 +40,14 @@ const ArticleCard: React.FC<ArticleCardProps> = ({
 	style,
 }) => {
 	const navigate = useNavigate();
-	
+
 	return (
 		<CardContainer style={{ ...style }} className="shadowBorder shadowButton"
 			onClick={async () => navigate({
 				pathname: "read",
 				search: `${createSearchParams({
-					article: `${articleInfo.articleID}`
-				})}`
+					article: `${articleInfo.articleID}`,
+				})}`,
 			})}
 		>
 			<Flex $dir="column" $align="left" $between style={{ height: "100%" }}>

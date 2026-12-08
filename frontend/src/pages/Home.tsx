@@ -44,7 +44,7 @@ const HomePage: React.FC = () => {
 				<DashedBox
 					style={{
 						width: "min-content",
-						padding: "0 0.5rem"
+						padding: "0 0.5rem",
 					}}
 					onClick={() => navigate("articles")}
 				>
