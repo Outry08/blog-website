@@ -1,8 +1,8 @@
 -- npx wrangler d1 execute blog-db --local --file=./schema/schema_insert.sql
 
-DELETE FROM Topics;
-DELETE FROM ArticleTypes;
-DELETE FROM Articles;
+TRUNCATE Topics;
+TRUNCATE ArticleTypes;
+TRUNCATE Articles;
 
 INSERT INTO Topics
 	(name)
