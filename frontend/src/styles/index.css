@@ -69,3 +69,9 @@ img {
 		transition: 0.05s;
 	}
 }
+
+.placeholder {
+	background-color: #CCCCCC;
+	color: #888888;
+	font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

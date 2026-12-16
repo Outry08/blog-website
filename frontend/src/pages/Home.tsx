@@ -38,20 +38,22 @@ const HomePage: React.FC = () => {
 				<h1 style={{ textAlign: "left" }}>Base</h1>
 			</Flex>
 			<h4>Read all sorts of thoughts and opinions about all sorts of things!</h4>
-			<h2 style={{ width: "100%" }}>Recent Articles:</h2>
-			<Flex $dir="row" $gap={1} $align="stretch">
-				<ArticleGrid articles={articles} minCols={numArticles} maxCols={numArticles} />
-				<DashedBox
-					style={{
-						width: "min-content",
-						padding: "0 0.5rem",
-					}}
-					onClick={() => navigate("articles")}
-				>
-					<p>MORE ARTICLES</p>
-					<Icon Icon={BiRightArrowAlt} iconProps={{ size: 30 }} />
-				</DashedBox>
-			</Flex>
+			{ articles.length > 0 && (<>
+				<h2 style={{ width: "100%" }}>Recent Articles:</h2>
+				<Flex $dir="row" $gap={1} $align="stretch">
+					<ArticleGrid articles={articles} minCols={numArticles} maxCols={numArticles} />
+					<DashedBox
+						style={{
+							width: "min-content",
+							padding: "0 0.5rem",
+						}}
+						onClick={() => navigate("articles")}
+					>
+						<p>MORE ARTICLES</p>
+						<Icon Icon={BiRightArrowAlt} iconProps={{ size: 30 }} />
+					</DashedBox>
+				</Flex>
+			</>)}
 			<TopicDiv />
 			<div />
 		</Flex>
