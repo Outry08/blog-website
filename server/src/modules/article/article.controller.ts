@@ -29,6 +29,16 @@ class ArticleController {
 		}
 	};
 
+	public getArticlePage = async (req: Request, res: Response): Promise<void> => {
+		try {
+			const articleID = Number(req.params.articleID);
+			const articlePage = await this.articleModel.getArticlePage(articleID);
+			res.status(200).send({ articlePage: articlePage });
+		} catch (e) {
+			res.status(500).send(`Failed to retrieve article page: ${e}`);
+		}
+	};
+
 }
 
 export default ArticleController;

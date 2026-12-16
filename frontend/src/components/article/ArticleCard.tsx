@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { ArticleCardInfo } from "../../types/article";
 import { ArticleTag } from "../utils/Tag";
 import { createSearchParams, useNavigate } from "react-router";
+import { ArticleThumbnail, PlaceholderThumbnail } from "./ArticleThumbnail";
 
 const CardContainer = styled.div`
 	max-width: 100%;
@@ -18,15 +19,6 @@ const ThumbnailContainer = styled.div`
 	aspect-ratio: 16/9;
 	width: 100%;
 	min-height: 0;
-	border-radius: 1rem;
-`;
-
-const Thumbnail = styled.img`
-	display: block;
-	height: 100%;
-	width: auto;
-	max-width: 100%;
-	margin: auto;
 	border-radius: 1rem;
 `;
 
@@ -53,7 +45,9 @@ const ArticleCard: React.FC<ArticleCardProps> = ({
 			<Flex $dir="column" $align="left" $between style={{ height: "100%" }}>
 				<ThumbnailContainer>
 					<ArticleTag type={articleInfo.type} style={{ position: "absolute", margin: "0.5rem" }} />
-					<Thumbnail src={articleInfo.imageURL} />
+					{ articleInfo.imageURL
+						? <ArticleThumbnail src={articleInfo.imageURL} />
+						: <PlaceholderThumbnail /> }
 				</ThumbnailContainer>
 				<Flex $dir="column" $align="left" $between style={{ margin: "0.5rem", flexGrow: "1" }}>
 					<h5>{articleInfo.headline}</h5>
