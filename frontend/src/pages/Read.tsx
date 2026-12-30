@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { fetchArticlePage } from "../services/article.service";
 import { ArticlePage } from "../types/article";
 import { useSearchParams } from "react-router";
+import Content from "../components/article-contents/ArticleContent";
+import Flex from "../components/utils/Flex";
 
 const ReadPage: React.FC = () => {
 	const [searchParams] = useSearchParams();
@@ -12,8 +14,8 @@ const ReadPage: React.FC = () => {
 	useEffect(() => {
 		const fetchPage = async () => {
 			if (articleID != null) {
-				const topArticles = await fetchArticlePage(articleID);
-				setArticlePage(topArticles);
+				const page = await fetchArticlePage(articleID);
+				setArticlePage(page);
 			}
 		};
 
@@ -21,13 +23,14 @@ const ReadPage: React.FC = () => {
 	}, []);
 
 	useEffect(() => {
-		console.log(articlePage);
+		console.log("CAVE!", articlePage);
 	}, [articlePage]);
 	
 	return (
-		<>
-			READ {articleID}
-		</>
+		<Flex $dir="column" $gap={2} style={{ padding: "1% 2.5%" }}>
+			<div>READ {articleID}</div>
+			{articlePage?.contents.map(c => <Content content={c} editMode={false}/>)}
+		</Flex>
 	);
 };
 

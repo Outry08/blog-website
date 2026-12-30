@@ -1,4 +1,5 @@
 -- npx wrangler d1 execute blog-db --local --file=./schema/schema_insert.sql
+-- npx wrangler d1 execute preview-blog-db --remote --file=./schema/schema_insert.sql
 
 DELETE FROM ArticleContents;
 DELETE FROM ContentCells;
@@ -35,7 +36,7 @@ INSERT INTO Articles
 VALUES
 	("tempArticleThumb1.jpg", 1, 2, "Comparing All Aspects of The Main Danganronpa Games", "10/03/2026", 1),
 	("tempArticleThumb2.jpg", 2, 3, "A Review of Markiplier's 'Iron Lung'", NULL, 1),
-	(NULL, 3, 1, "Ranking All The Mainline Halo Games", "10/05/2026", 1);
+	("tempArticleThumb3.jpg", 3, 1, "Ranking All The Mainline Halo Games", "10/05/2026", 1);
 
 INSERT INTO ContentTypes
 	(name)
@@ -52,10 +53,10 @@ VALUES
 	(2);
 
 INSERT INTO ContentCells
-	(contentID, cellIndex, val1)
+	(contentID, cellIndex, cellType, val1)
 VALUES
-	(2, 0, "HALO HEADER"),
-	(1, 0, "Halo is a game.");
+	(2, 0, "header", "HALO HEADER"),
+	(1, 0, "text", "Halo is a game.");
 
 INSERT INTO ArticleContents
 	(articleID, contentID, contentIndex)

@@ -1,4 +1,5 @@
 -- npx wrangler d1 execute blog-db --local --file=./schema/schema_create.sql
+-- npx wrangler d1 execute preview-blog-db --remote --file=./schema/schema_create.sql
 
 DROP TABLE IF EXISTS UserFollowTopic;
 DROP TABLE IF EXISTS UserLikeComment;
@@ -50,6 +51,7 @@ CREATE TABLE IF NOT EXISTS Articles (
 	updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
+-- Type controls the layout of the cells in a content row
 CREATE TABLE IF NOT EXISTS ContentTypes (
 	typeID INTEGER PRIMARY KEY,
 	name TEXT,
@@ -58,6 +60,7 @@ CREATE TABLE IF NOT EXISTS ContentTypes (
 	updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
+-- Instances of ContentType
 CREATE TABLE IF NOT EXISTS Contents (
 	contentID INTEGER PRIMARY KEY,
 	typeID INTEGER REFERENCES ContentTypes(typeID),
@@ -68,12 +71,15 @@ CREATE TABLE IF NOT EXISTS Contents (
 CREATE TABLE IF NOT EXISTS ContentCells (
 	contentID INTEGER REFERENCES Contents(contentID),
 	cellIndex INTEGER NOT NULL,
+	cellType TEXT NOT NULL CHECK (cellType IN ('text', 'image', 'number', 'header')),
 	val1 TEXT NOT NULL, -- Abstract: May be text, an asset url, or a number
 	val2 TEXT,
 	createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
 	updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
 	PRIMARY KEY (contentID, cellIndex)
 );
+
+-- Probably make a table here for hyperlinks to be placed within text. It would store the link, the cell's ID, the text of the link, and the occurrence number of that text.
 
 -- This table will act as an array of an article's content blocks
 CREATE TABLE IF NOT EXISTS ArticleContents (

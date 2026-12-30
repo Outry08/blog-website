@@ -14,12 +14,15 @@ export interface ArticleCardInfo {
 	datePublished: Date | null;
 };
 
-interface ContentCell {
+type CellType = "text" | "image" | "number" | "header";
+
+export interface ContentCell {
+	cellType: CellType,
 	val1: string,
 	val2?: string,
 };
 
-interface ArticleContent {
+export interface ArticleContent {
 	contentType: number,
 	cells: ContentCell[],
 };

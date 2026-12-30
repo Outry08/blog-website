@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { Article, ArticleContent, ArticlePage, TagColor } from "../../types/article.js";
+import { Article, ArticleContent, ArticlePage, CellType, TagColor } from "../../types/article.js";
 
 interface GetArticleResult {
 	articleID: number,
@@ -18,6 +18,7 @@ interface GetArticleContentResult {
 	contentType: number,
 	contentIndex: number,
 	cellIndex: number,
+	cellType: CellType,
 	val1: string,
 	val2?: string,
 };
@@ -48,6 +49,7 @@ SELECT
 	c.typeID AS contentType,
 	ac.contentIndex,
 	cc.cellIndex,
+	cc.cellType,
 	cc.val1,
 	cc.val2
 FROM Articles a
@@ -148,6 +150,7 @@ class ArticleModel {
 			const cells = contents[i].cells;
 			if (r.cellIndex == cells.length) {
 				cells.push({
+					cellType: r.cellType,
 					val1: r.val1,
 					val2: r.val2,
 				});

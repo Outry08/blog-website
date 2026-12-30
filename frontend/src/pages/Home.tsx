@@ -2,7 +2,7 @@ import styled from "styled-components";
 import Flex from "../components/utils/Flex";
 import { ArticleCardInfo } from "../types/article";
 import ArticleGrid from "../components/article/ArticleGrid";
-import TopicDiv from "../components/page/TopicDiv";
+import TopicDiv from "../components/page-elements/TopicDiv";
 import { useEffect, useState } from "react";
 import { fetchTopNArticles } from "../services/article.service";
 import DashedBox from "../components/utils/DashedBox";
@@ -30,7 +30,7 @@ const HomePage: React.FC = () => {
 		fetchArticles();
 	}, []);
 
-	return (<>
+	return (
 		<Flex $dir="column" $gap={2} style={{ padding: "1% 2.5%" }}>
 			<Flex $dir="row" $center>
 				<h1 style={{ textAlign: "right" }}>Fan</h1>
@@ -38,26 +38,24 @@ const HomePage: React.FC = () => {
 				<h1 style={{ textAlign: "left" }}>Base</h1>
 			</Flex>
 			<h4>Read all sorts of thoughts and opinions about all sorts of things!</h4>
-			{ articles.length > 0 && (<>
-				<h2 style={{ width: "100%" }}>Recent Articles:</h2>
-				<Flex $dir="row" $gap={1} $align="stretch">
-					<ArticleGrid articles={articles} minCols={numArticles} maxCols={numArticles} />
-					<DashedBox
-						style={{
-							width: "min-content",
-							padding: "0 0.5rem",
-						}}
-						onClick={() => navigate("articles")}
-					>
-						<p>MORE ARTICLES</p>
-						<Icon Icon={BiRightArrowAlt} iconProps={{ size: 30 }} />
-					</DashedBox>
-				</Flex>
-			</>)}
+			<h2 style={{ width: "100%" }}>Recent Articles:</h2>
+			<Flex $dir="row" $gap={1} $align="stretch">
+				<ArticleGrid articles={articles} minCols={numArticles} maxCols={numArticles} />
+				<DashedBox
+					style={{
+						width: "min-content",
+						padding: "0 0.5rem",
+					}}
+					onClick={() => navigate("articles")}
+				>
+					<p>MORE ARTICLES</p>
+					<Icon Icon={BiRightArrowAlt} iconProps={{ size: 30 }} />
+				</DashedBox>
+			</Flex>
 			<TopicDiv />
 			<div />
 		</Flex>
-	</>);
+	);
 };
 
 export default HomePage;

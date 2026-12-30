@@ -17,7 +17,10 @@ export interface ArticleType {
 	tagColor: TagColor,
 };
 
+export type CellType = "text" | "image" | "number" | "header";
+
 interface ContentCell {
+	cellType: CellType,
 	val1: string,
 	val2?: string,
 };
