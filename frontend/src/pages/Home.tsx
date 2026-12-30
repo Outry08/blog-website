@@ -2,7 +2,7 @@ import styled from "styled-components";
 import Flex from "../components/utils/Flex";
 import { ArticleCardInfo } from "../types/article";
 import ArticleGrid from "../components/article/ArticleGrid";
-import TopicDiv from "../components/page/TopicDiv";
+import TopicDiv from "../components/page-elements/TopicDiv";
 import { useEffect, useState } from "react";
 import { fetchTopNArticles } from "../services/article.service";
 import DashedBox from "../components/utils/DashedBox";
@@ -30,7 +30,7 @@ const HomePage: React.FC = () => {
 		fetchArticles();
 	}, []);
 
-	return (<>
+	return (
 		<Flex $dir="column" $gap={2} style={{ padding: "1% 2.5%" }}>
 			<Flex $dir="row" $center>
 				<h1 style={{ textAlign: "right" }}>Fan</h1>
@@ -55,7 +55,7 @@ const HomePage: React.FC = () => {
 			<TopicDiv />
 			<div />
 		</Flex>
-	</>);
+	);
 };
 
 export default HomePage;
